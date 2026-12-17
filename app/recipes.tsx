@@ -1,19 +1,27 @@
 
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import {
     Pressable,
-    SafeAreaView,
     ScrollView,
     StyleSheet,
+    Switch,
     Text,
-    View,
+    View
 } from 'react-native';
+import {
+    SafeAreaView,
+} from 'react-native-safe-area-context';
 
 import {
     useLocalSearchParams,
     useRouter,
 } from 'expo-router';
+import { ingredients } from '../src/data/ingredients';
 import { recipes } from '../src/data/recipes';
+import {
+    findMatchingRecipes,
+    groupMatchingRecipes
+} from '../src/utils/recipeMatcher';
 
 type Recipe = {
   id: string;
@@ -24,24 +32,14 @@ type Recipe = {
   requiredIngredients: string[];
 };
 
-const ingredients = [
-  { id: '1', name: 'Tomato', tamil: 'தக்காளி' },
-  { id: '2', name: 'Onion', tamil: 'வெங்காயம்' },
-  { id: '3', name: 'Carrot', tamil: 'கேரட்' },
-  { id: '4', name: 'Potato', tamil: 'உருளைக்கிழங்கு' },
-  { id: '5', name: 'Apple', tamil: 'ஆப்பிள்' },
-  { id: '6', name: 'Banana', tamil: 'வாழைப்பழம்' },
-  { id: '7', name: 'Milk', tamil: 'பால்' },
-  { id: '8', name: 'Cheese', tamil: 'சீஸ்' },
-  { id: '9', name: 'Bread', tamil: 'பிரெட்' },
-  { id: '10', name: 'Peanuts', tamil: 'நிலக்கடலை' },
-];
-
 export default function RecipeResultsScreen() {
   const router = useRouter();
 
+  const [assumeStaples, setAssumeStaples] = useState(false);
+
   const { ingredients: ingredientParam } =
     useLocalSearchParams<{ ingredients?: string }>();
+
 
   const selectedIds = useMemo(
     () =>
@@ -51,43 +49,26 @@ export default function RecipeResultsScreen() {
     [ingredientParam]
   );
 
-  const selectedNames = ingredients.filter((item) =>
-    selectedIds.includes(item.id)
+  const selectedNames = ingredients.filter(
+    item => selectedIds.includes(item.id)
   );
 
-  const matchingRecipes = useMemo(() => {
-    const selectedSet = new Set(selectedIds);
+  const matchingRecipes = useMemo(
+    () =>
+      findMatchingRecipes(
+        recipes,
+        selectedIds,
+        { assumeStaples }
+      ),
+    [selectedIds, assumeStaples]
+  );
 
-    return recipes
-        .map((recipe) => {
-        const matched = recipe.ingredients.filter(
-            (item) => selectedSet.has(item.id)
-        );
+  const groupedRecipes = useMemo(
+    () => groupMatchingRecipes(matchingRecipes),
+    [matchingRecipes]
+  );
 
-        const missing = recipe.ingredients.filter(
-            (item) => !selectedSet.has(item.id)
-        );
 
-        const percentage = Math.round(
-            (matched.length / recipe.ingredients.length) * 100
-        );
-
-        return {
-            ...recipe,
-            matched,
-            missing,
-            percentage,
-        };
-        })
-        .filter((recipe) => recipe.matched.length > 0)
-        .sort((a, b) => b.percentage - a.percentage);
-}, [selectedIds]);
-
-  const getIngredientNames = (ids: string[]) =>
-    ids
-      .map((id) => ingredients.find((item) => item.id === id)?.name)
-      .filter(Boolean)
-      .join(', ');
 
   return (
     <SafeAreaView style={styles.container}>
@@ -110,6 +91,30 @@ export default function RecipeResultsScreen() {
           <Text style={styles.selectedText}>
             {selectedNames.map((item) => item.name).join(' • ')}
           </Text>
+        </View>
+
+        <View style={styles.pantryOption}>
+            <View style={{ flex: 1 }}>
+                <Text style={styles.pantryTitle}>
+                Assume Pantry Staples
+                </Text>
+
+                <Text style={styles.pantryDescription}>
+                Consider salt, oil and water available
+                </Text>
+            </View>
+
+            <Switch
+                value={assumeStaples}
+                onValueChange={setAssumeStaples}
+                trackColor={{
+                false: '#DDDDDD',
+                true: '#F5B79B',
+                }}
+                thumbColor={
+                assumeStaples ? '#E56B35' : '#FFFFFF'
+                }
+            />
         </View>
 
         <Text style={styles.resultTitle}>
@@ -165,11 +170,12 @@ export default function RecipeResultsScreen() {
             style={styles.viewRecipeButton}
             onPress={() =>
                 router.push({
-                pathname: '/recipe-details/[id]',
-                params: {
+                    pathname: '/recipe-details/[id]',
+                    params: {
                     id: recipe.id,
                     ingredients: selectedIds.join(','),
-                },
+                    assumeStaples: String(assumeStaples),
+                    },
                 })
             }
             >
@@ -336,5 +342,23 @@ viewRecipeText: {
     color: '#FFFFFF',
     fontSize: 14,
     fontWeight: '700',
+},
+pantryOption: {
+  flexDirection: 'row',
+  alignItems: 'center',
+  backgroundColor: '#FFF0E6',
+  padding: 14,
+  borderRadius: 12,
+  marginVertical: 12,
+},
+pantryTitle: {
+  fontSize: 15,
+  fontWeight: '600',
+  color: '#333',
+},
+pantryDescription: {
+  fontSize: 12,
+  color: '#777',
+  marginTop: 4,
 },
 });

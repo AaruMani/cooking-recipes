@@ -3,7 +3,6 @@ import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import {
     Pressable,
-    SafeAreaView,
     ScrollView,
     StatusBar,
     StyleSheet,
@@ -11,30 +10,15 @@ import {
     TextInput,
     View,
 } from 'react-native';
+import {
+    SafeAreaView,
+} from 'react-native-safe-area-context';
 
+import {
+    categories,
+    ingredients,
+} from '../src/data/ingredients';
 
-type Ingredient = {
-  id: string;
-  name: string;
-  tamilName: string;
-  category: string;
-  emoji: string;
-};
-
-const categories = ['All', 'Vegetables', 'Fruits', 'Dairy', 'Others'];
-
-const ingredients: Ingredient[] = [
-  { id: '1', name: 'Tomato', tamilName: 'தக்காளி', category: 'Vegetables', emoji: '🍅' },
-  { id: '2', name: 'Onion', tamilName: 'வெங்காயம்', category: 'Vegetables', emoji: '🧅' },
-  { id: '3', name: 'Carrot', tamilName: 'கேரட்', category: 'Vegetables', emoji: '🥕' },
-  { id: '4', name: 'Potato', tamilName: 'உருளைக்கிழங்கு', category: 'Vegetables', emoji: '🥔' },
-  { id: '5', name: 'Apple', tamilName: 'ஆப்பிள்', category: 'Fruits', emoji: '🍎' },
-  { id: '6', name: 'Banana', tamilName: 'வாழைப்பழம்', category: 'Fruits', emoji: '🍌' },
-  { id: '7', name: 'Milk', tamilName: 'பால்', category: 'Dairy', emoji: '🥛' },
-  { id: '8', name: 'Cheese', tamilName: 'சீஸ்', category: 'Dairy', emoji: '🧀' },
-  { id: '9', name: 'Bread', tamilName: 'பிரெட்', category: 'Others', emoji: '🍞' },
-  { id: '10', name: 'Peanuts', tamilName: 'நிலக்கடலை', category: 'Others', emoji: '🥜' },
-];
 
 export default function HomeScreen() {
   const [search, setSearch] = useState('');
@@ -97,6 +81,15 @@ export default function HomeScreen() {
           </View>
           <Text style={styles.profileIcon}>👤</Text>
         </View>
+
+        <Pressable
+            style={styles.masterButton}
+            onPress={() => router.push('/ingredients')}
+            >
+            <Text style={styles.masterButtonText}>
+                📚 View Ingredient Master
+            </Text>
+        </Pressable>
 
         {/* Welcome */}
         <View style={styles.welcomeSection}>
@@ -382,4 +375,18 @@ const styles = StyleSheet.create({
     fontSize: 12,
     marginTop: 18,
   },
+  masterButton: {
+    backgroundColor: '#FFF0E6',
+    padding: 14,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#E56B35',
+    marginVertical: 12,
+    alignItems: 'center',
+},
+masterButtonText: {
+    color: '#E56B35',
+    fontSize: 15,
+    fontWeight: '600',
+},
 });

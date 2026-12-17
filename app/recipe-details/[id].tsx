@@ -21,9 +21,11 @@ import { getRecipeById } from '../../src/data/recipes';
 export default function RecipeDetailsScreen() {
   const router = useRouter();
 
-  const { id, ingredients } = useLocalSearchParams<{
-    id: string;
-    ingredients?: string;
+  const { id, ingredients, assumeStaples } =
+    useLocalSearchParams<{
+        id: string;
+        ingredients?: string;
+        assumeStaples?: string;
   }>();
 
   const [completedSteps, setCompletedSteps] = useState<number[]>([]);

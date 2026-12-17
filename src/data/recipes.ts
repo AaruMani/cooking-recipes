@@ -1,14 +1,21 @@
 
+export type CookingStep = {
+  title: string;
+  description: string;
+};
+
+export type IngredientRole =
+  | 'main'
+  | 'supporting'
+  | 'staple'
+  | 'optional';
+
 export type RecipeIngredient = {
   id: string;
   name: string;
   tamilName: string;
   quantity: string;
-};
-
-export type CookingStep = {
-  title: string;
-  description: string;
+  role?: IngredientRole;
 };
 
 export type Recipe = {
