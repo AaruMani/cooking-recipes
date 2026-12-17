@@ -1,13 +1,22 @@
-import { Image, ScrollView, StyleSheet, Text } from "react-native";
+import { ScrollView, StyleSheet, Text } from "react-native";
+import { WebView } from "react-native-webview";
 
 export default function RecipeDetailScreen({ route }) {
   const { recipe } = route.params;
 
   return (
     <ScrollView style={styles.container}>
-      <Image source={{ uri: recipe.image }} style={styles.image} />
+      <WebView
+        source={{ uri: "https://www.youtube.com/embed/ZCVfRe4giR0?playsinline=1" }}
+        javaScriptEnabled
+        domStorageEnabled
+        allowsInlineMediaPlayback
+        mediaPlaybackRequiresUserAction={false}
+        startInLoadingState
+        style={styles.video}
+      />
 
-      <Text style={styles.title}>{recipe.title}</Text>
+      <Text style={styles.title}>{recipe.name || recipe.title}</Text>
 
       <Text style={styles.heading}>Ingredients</Text>
       {recipe.ingredients.map((item, index) => (
@@ -24,7 +33,7 @@ export default function RecipeDetailScreen({ route }) {
 
 const styles = StyleSheet.create({
   container: { padding: 15 },
-  image: { width: "100%", height: 200, borderRadius: 10 },
   title: { fontSize: 24, fontWeight: "bold", marginVertical: 10 },
-  heading: { fontSize: 18, marginTop: 15, fontWeight: "bold" }
+  heading: { fontSize: 18, marginTop: 15, fontWeight: "bold" },
+  video: { width: 315, height: 505, alignSelf: "center", marginTop: 10, backgroundColor: "#000" }
 });

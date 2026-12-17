@@ -18,6 +18,7 @@ import {
 } from 'expo-router';
 import { ingredients } from '../src/data/ingredients';
 import { recipes } from '../src/data/recipes';
+import { FavouriteButton } from '../src/components/recipes/FavouriteButton';
 import {
     findMatchingRecipes,
     groupMatchingRecipes
@@ -137,6 +138,8 @@ export default function RecipeResultsScreen() {
                   ⏱ {recipe.cookingTime} min
                 </Text>
               </View>
+
+              <FavouriteButton recipeId={recipe.id} />
 
               <View style={styles.matchBadge}>
                 <Text style={styles.matchPercentage}>

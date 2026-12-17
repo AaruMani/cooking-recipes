@@ -1,22 +1,24 @@
 
 import { useState } from 'react';
 import {
-    Pressable,
-    ScrollView,
-    StyleSheet,
-    Text,
-    View,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
 } from 'react-native';
 
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
-    Stack,
-    useLocalSearchParams,
-    useRouter,
+  Stack,
+  useLocalSearchParams,
+  useRouter,
 } from 'expo-router';
+import { WebView } from "react-native-webview";
 
 import { getRecipeById } from '../../src/data/recipes';
+import { FavouriteButton } from '../../src/components/recipes/FavouriteButton';
 
 export default function RecipeDetailsScreen() {
   const router = useRouter();
@@ -42,7 +44,7 @@ export default function RecipeDetailsScreen() {
     if (router.canGoBack()) {
       router.back();
     } else {
-      router.replace('/(tabs)/index');
+      router.replace('/(tabs)');
     }
   };
 
@@ -98,7 +100,7 @@ export default function RecipeDetailsScreen() {
         </Pressable>
 
         <Text style={styles.headerTitle}>Recipe Details</Text>
-        <View style={{ width: 45 }} />
+        {recipe ? <FavouriteButton recipeId={recipe.id} /> : <View style={{ width: 48 }} />}
       </View>
 
       <ScrollView
@@ -106,9 +108,22 @@ export default function RecipeDetailsScreen() {
         contentContainerStyle={styles.content}
       >
         {/* Recipe Banner */}
-        <View style={styles.hero}>
-          <Text style={styles.heroEmoji}>{recipe.emoji}</Text>
-        </View>
+        <WebView
+            originWhitelist={['*']}
+            source={{
+              uri: 'https://www.youtube-nocookie.com/embed/7kYAYLwE1Sg?autoplay=1&mute=1&playsinline=1&origin=https%3A%2F%2Fwww.youtube-nocookie.com',
+              headers: {
+                Referer: 'https://www.youtube-nocookie.com/',
+              },
+            }}
+            javaScriptEnabled
+            domStorageEnabled
+            allowsInlineMediaPlayback
+            mediaPlaybackRequiresUserAction={false}
+            allowsFullscreenVideo
+            startInLoadingState
+            style={styles.video}
+        />
 
         <Text style={styles.heading}>{recipe.name}</Text>
         <Text style={styles.tamilName}>{recipe.tamilName}</Text>
@@ -145,7 +160,7 @@ export default function RecipeDetailsScreen() {
         </Text>
 
         {/* Ingredient Availability */}
-        <View style={styles.matchBox}>
+        {selectedIds.length > 0 && <View style={styles.matchBox}>
           <Text style={styles.matchTitle}>
             {availableCount} of {recipe.ingredients.length}
             {' ingredients available'}
@@ -163,7 +178,7 @@ export default function RecipeDetailsScreen() {
           <Text style={styles.matchText}>
             {matchPercentage}% ingredient match
           </Text>
-        </View>
+        </View>}
 
         {/* Ingredients */}
         <Text style={styles.sectionTitle}>Ingredients</Text>
@@ -556,4 +571,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 20,
   },
+  video: { width: 315, height: 505, alignSelf: "center", marginTop: 10, backgroundColor: "#000" }
 });
