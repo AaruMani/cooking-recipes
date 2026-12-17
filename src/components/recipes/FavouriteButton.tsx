@@ -3,6 +3,7 @@ import { Pressable, StyleSheet } from 'react-native';
 
 import { Theme } from '../../constants/theme';
 import { useFavourites } from '../../context/FavouritesContext';
+import { useTranslation } from 'react-i18next';
 
 type FavouriteButtonProps = {
   recipeId: string;
@@ -12,13 +13,14 @@ type FavouriteButtonProps = {
 
 export function FavouriteButton({ recipeId, size = 24, disabled = false }: FavouriteButtonProps) {
   const { isFavourite, toggleFavourite, isLoading, error } = useFavourites();
+  const { t } = useTranslation();
   const saved = isFavourite(recipeId);
   const unavailable = disabled || isLoading || Boolean(error);
 
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={saved ? 'Remove from favourites' : 'Add to favourites'}
+      accessibilityLabel={saved ? t('accessibility.favouriteRemove') : t('accessibility.favouriteAdd')}
       accessibilityState={{ selected: saved, disabled: unavailable }}
       disabled={unavailable}
       hitSlop={6}

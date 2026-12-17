@@ -1,5 +1,8 @@
 
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useLanguage } from '../../src/context/LanguageContext';
+import { localizedQuantity, localizedRecipeDescription, localizedRecipeName, localizedStepDescription, localizedStepTitle } from '../../src/utils/localizedContent';
 import {
   Pressable,
   ScrollView,
@@ -21,6 +24,7 @@ import { getRecipeById } from '../../src/data/recipes';
 import { FavouriteButton } from '../../src/components/recipes/FavouriteButton';
 
 export default function RecipeDetailsScreen() {
+  const { t } = useTranslation(); const { language } = useLanguage();
   const router = useRouter();
 
   const { id, ingredients, assumeStaples } =
@@ -53,7 +57,7 @@ export default function RecipeDetailsScreen() {
       <SafeAreaView style={styles.container}>
         <Stack.Screen options={{ headerShown: false }} />
         <View style={styles.emptyContainer}>
-          <Text style={styles.heading}>Recipe not found</Text>
+          <Text style={styles.heading}>{t('details.notFound')}</Text>
           <Pressable onPress={goBack}>
             <Text style={styles.backButton}>← Go back</Text>
           </Pressable>
@@ -125,31 +129,31 @@ export default function RecipeDetailsScreen() {
             style={styles.video}
         />
 
-        <Text style={styles.heading}>{recipe.name}</Text>
-        <Text style={styles.tamilName}>{recipe.tamilName}</Text>
+        <Text style={styles.heading}>{localizedRecipeName(recipe, language)}</Text>
+        <Text style={styles.tamilName}>{language === 'ta' ? recipe.name : recipe.tamilName}</Text>
 
         <Text style={styles.description}>
-          {recipe.description}
+          {localizedRecipeDescription(recipe, language)}
         </Text>
 
         {/* Recipe Information */}
         <View style={styles.infoRow}>
           <InfoCard
             icon="⏱"
-            label="Prep time"
-            value={`${recipe.prepTime} min`}
+            label={t('details.prep')}
+            value={`${recipe.prepTime} ${t('common.minutes')}`}
           />
 
           <InfoCard
             icon="🍳"
-            label="Cooking"
-            value={`${recipe.cookingTime} min`}
+            label={t('details.cooking')}
+            value={`${recipe.cookingTime} ${t('common.minutes')}`}
           />
 
           <InfoCard
             icon="👥"
-            label="Servings"
-            value={`${recipe.servings} people`}
+            label={t('common.servings')}
+            value={`${recipe.servings} ${t('common.people')}`}
           />
         </View>
 
@@ -200,15 +204,15 @@ export default function RecipeDetailsScreen() {
 
                 <View style={styles.ingredientInfo}>
                   <Text style={styles.ingredientName}>
-                    {item.name}
+                    {language === 'ta' ? item.tamilName : item.name}
                   </Text>
                   <Text style={styles.smallText}>
-                    {item.tamilName}
+                    {language === 'ta' ? item.name : item.tamilName}
                   </Text>
                 </View>
 
                 <Text style={styles.quantity}>
-                  {item.quantity}
+                  {localizedQuantity(item, language)}
                 </Text>
               </View>
             );
@@ -278,11 +282,11 @@ export default function RecipeDetailsScreen() {
 
               <View style={styles.stepContent}>
                 <Text style={styles.stepTitle}>
-                  {step.title}
+                  {localizedStepTitle(step, language)}
                 </Text>
 
                 <Text style={styles.stepDescription}>
-                  {step.description}
+                  {localizedStepDescription(step, language)}
                 </Text>
               </View>
             </Pressable>

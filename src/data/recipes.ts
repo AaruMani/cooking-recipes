@@ -2,6 +2,8 @@
 export type CookingStep = {
   title: string;
   description: string;
+  tamilTitle?: string;
+  tamilDescription?: string;
 };
 
 export type IngredientRole =
@@ -15,6 +17,7 @@ export type RecipeIngredient = {
   name: string;
   tamilName: string;
   quantity: string;
+  tamilQuantity?: string;
   role?: IngredientRole;
 };
 
@@ -24,6 +27,7 @@ export type Recipe = {
   tamilName: string;
   emoji: string;
   description: string;
+  tamilDescription?: string;
   prepTime: number;
   cookingTime: number;
   servings: number;

@@ -1,5 +1,8 @@
 
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useLanguage } from '../../src/context/LanguageContext';
+import { localizedIngredientName, secondaryIngredientName } from '../../src/utils/localizedContent';
 
 import {
   FlatList,
@@ -23,6 +26,8 @@ import {
 } from '../../src/data/ingredients';
 
 export default function IngredientMasterScreen() {
+  const { t } = useTranslation();
+  const { language } = useLanguage();
   const [search, setSearch] = useState('');
 
   const [selectedCategory, setSelectedCategory] =
@@ -51,12 +56,12 @@ export default function IngredientMasterScreen() {
     >
 
       <Text style={styles.subtitle}>
-        Explore all KitchenMate ingredients
+        {t('ingredients.subtitle')}
       </Text>
 
       <TextInput
         style={styles.searchInput}
-        placeholder="Search English or Tamil..."
+        placeholder={t('ingredients.searchPlaceholder')}
         placeholderTextColor="#888"
         value={search}
         onChangeText={setSearch}
@@ -88,7 +93,7 @@ export default function IngredientMasterScreen() {
                     styles.activeCategoryText,
                 ]}
               >
-                {category}
+                  {t(`categories.${category}`)}
               </Text>
             </Pressable>
           ))}
@@ -96,8 +101,7 @@ export default function IngredientMasterScreen() {
       </View>
 
       <Text style={styles.resultCount}>
-        {filteredIngredients.length} of{' '}
-        {ingredients.length} ingredients
+        {t('ingredients.resultCount', { shown: filteredIngredients.length, total: ingredients.length })}
       </Text>
 
       <FlatList
@@ -114,11 +118,11 @@ export default function IngredientMasterScreen() {
             </Text>
 
             <Text style={styles.ingredientName}>
-              {item.name}
+              {localizedIngredientName(item, language)}
             </Text>
 
             <Text style={styles.tamilName}>
-              {item.tamilName}
+              {secondaryIngredientName(item, language)}
             </Text>
 
             <Text style={styles.categoryLabel}>
@@ -128,7 +132,7 @@ export default function IngredientMasterScreen() {
             {item.isStaple && (
               <View style={styles.stapleBadge}>
                 <Text style={styles.stapleText}>
-                  Pantry staple
+                  {t('ingredients.staple')}
                 </Text>
               </View>
             )}
@@ -138,10 +142,10 @@ export default function IngredientMasterScreen() {
           <View style={styles.emptyContainer}>
             <Text style={styles.emptyEmoji}>🔍</Text>
             <Text style={styles.emptyText}>
-              No ingredients found
+              {t('ingredients.empty')}
             </Text>
             <Text style={styles.subtitle}>
-              Try a different search or category
+              {t('ingredients.tryAgain')}
             </Text>
           </View>
         }

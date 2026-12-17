@@ -1,5 +1,6 @@
 
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import {
     ActivityIndicator,
@@ -28,6 +29,7 @@ import {
 } from '../../src/utils/recipeMatcher';
 
 export default function PantryScreen() {
+  const { t } = useTranslation();
   const router = useRouter();
 
   const {
@@ -122,19 +124,19 @@ export default function PantryScreen() {
     >
 
       <Text style={styles.subtitle}>
-        Your personal kitchen inventory
+        {t('pantry.subtitle')}
       </Text>
 
       <View style={styles.summary}>
         <View style={styles.summaryCard}>
-          <Text>Available ingredients</Text>
+          <Text>{t('pantry.available')}</Text>
           <Text style={styles.count}>
             {ingredientIds.length}
           </Text>
         </View>
 
         <View style={styles.summaryCard}>
-          <Text>Ready to cook</Text>
+          <Text>{t('pantry.ready')}</Text>
           <Text style={styles.readyCount}>
             {readyCount}
           </Text>
@@ -143,7 +145,7 @@ export default function PantryScreen() {
 
       <Text style={styles.saveStatus}>
         {isSaving
-          ? 'Saving inventory...'
+          ? t('pantry.saving')
           : error
             ? error
             : 'Saved on this device'}
@@ -161,7 +163,7 @@ export default function PantryScreen() {
           }}
         >
           <Text style={styles.orangeText}>
-            Retry
+            {t('common.retry')}
           </Text>
         </Pressable>
       )}
@@ -176,7 +178,7 @@ export default function PantryScreen() {
         <Text style={styles.orangeText}>
           {showCatalog
             ? 'â† Back to My Kitchen'
-            : '+ Add ingredients'}
+            : t('pantry.add')}
         </Text>
       </Pressable>
 
@@ -189,9 +191,7 @@ export default function PantryScreen() {
       />
 
       <Text style={styles.heading}>
-        {showCatalog
-          ? 'Add from Ingredient Master'
-          : 'My available ingredients'}
+          {showCatalog ? t('pantry.catalog') : t('pantry.mine')}
       </Text>
 
       <FlatList
@@ -228,7 +228,7 @@ export default function PantryScreen() {
               }
             >
               <Text style={styles.orangeText}>
-                {showCatalog ? 'Add' : 'Remove'}
+              {showCatalog ? t('common.add') : t('common.remove')}
               </Text>
             </Pressable>
           </View>
@@ -258,7 +258,7 @@ export default function PantryScreen() {
             onPress={findRecipes}
           >
             <Text style={styles.primaryText}>
-              Find Recipes From My Kitchen
+              {t('pantry.find')}
             </Text>
           </Pressable>
 
@@ -268,7 +268,7 @@ export default function PantryScreen() {
               style={styles.clearButton}
             >
               <Text style={styles.clearText}>
-                Clear all ingredients
+                {t('pantry.clear')}
               </Text>
             </Pressable>
           )}

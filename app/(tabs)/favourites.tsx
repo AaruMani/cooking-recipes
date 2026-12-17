@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Alert, FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -10,6 +11,7 @@ import { Theme } from '../../src/constants/theme';
 import { recipes } from '../../src/data/recipes';
 
 export default function FavouritesScreen() {
+  const { t } = useTranslation();
   const router = useRouter();
   const [search, setSearch] = useState('');
   const { favouriteIds, isLoading, isSaving, error, clearFavourites, retryLoad, retrySave } = useFavourites();
@@ -17,15 +19,15 @@ export default function FavouritesScreen() {
     const query = search.trim().toLowerCase();
     return favouriteIds.map(id => recipes.find(recipe => recipe.id === id)).filter(recipe => recipe !== undefined).filter(recipe => !query || recipe.name.toLowerCase().includes(query) || recipe.tamilName.toLowerCase().includes(query));
   }, [favouriteIds, search]);
-  const confirmClear = () => Alert.alert('Clear favourites?', 'All saved recipes will be removed.', [{ text: 'Cancel', style: 'cancel' }, { text: 'Clear All', style: 'destructive', onPress: clearFavourites }]);
+  const confirmClear = () => Alert.alert(t('favourites.clearTitle'), t('favourites.clearMessage'), [{ text: t('common.cancel'), style: 'cancel' }, { text: t('common.clearAll'), style: 'destructive', onPress: clearFavourites }]);
 
-  if (isLoading) return <View style={styles.center}><ActivityIndicator size="large" color={Theme.colors.primary} /><Text style={styles.status}>Loading favourites...</Text></View>;
+  if (isLoading) return <View style={styles.center}><ActivityIndicator size="large" color={Theme.colors.primary} /><Text style={styles.status}>{t('common.loading')}</Text></View>;
   if (error && favouriteIds.length === 0) return <View style={styles.center}><Ionicons name="alert-circle-outline" size={48} color={Theme.colors.danger} /><Text style={styles.error}>{error}</Text><Pressable style={styles.outlineButton} onPress={() => void retryLoad()}><Text style={styles.primaryText}>Retry</Text></Pressable></View>;
 
   return <SafeAreaView style={styles.container} edges={['bottom', 'left', 'right']}>
     <View style={styles.header}><View><Text style={styles.title}>Favourites</Text><Text style={styles.count}>{favouriteIds.length} saved recipe{favouriteIds.length === 1 ? '' : 's'}</Text></View>{favouriteIds.length > 0 && <Pressable accessibilityRole="button" onPress={confirmClear}><Text style={styles.clearText}>Clear All</Text></Pressable>}</View>
-    {favouriteIds.length > 0 && <TextInput style={styles.search} value={search} onChangeText={setSearch} placeholder="Search recipes in English or Tamil..." placeholderTextColor={Theme.colors.muted} />}
-    {isSaving && <Text style={styles.saving}>Saving changes...</Text>}
+    {favouriteIds.length > 0 && <TextInput style={styles.search} value={search} onChangeText={setSearch} placeholder={t('favourites.searchPlaceholder')} placeholderTextColor={Theme.colors.muted} />}
+    {isSaving && <Text style={styles.saving}>{t('favourites.saving')}</Text>}
     {error && <View style={styles.errorRow}><Text style={styles.error}>{error}</Text><Pressable onPress={retrySave}><Text style={styles.primaryText}>Retry</Text></Pressable></View>}
     {favouriteIds.length === 0 ? <EmptyState onExplore={() => router.navigate('/(tabs)')} /> : <FlatList data={favouriteRecipes} keyExtractor={item => item.id} contentContainerStyle={styles.list} keyboardShouldPersistTaps="handled" ListEmptyComponent={<View style={styles.emptySearch}><Text style={styles.emptyTitle}>No matching favourites</Text><Text style={styles.status}>Try another recipe name.</Text></View>} renderItem={({ item }) => <Pressable style={styles.card} onPress={() => router.push({ pathname: '/recipe-details/[id]', params: { id: item.id } })}><Text style={styles.emoji}>{item.emoji}</Text><View style={styles.info}><Text style={styles.recipeName}>{item.name}</Text><Text style={styles.tamil}>{item.tamilName}</Text><Text style={styles.meta}>{item.prepTime + item.cookingTime} min · {item.difficulty} · {item.servings} servings</Text></View><FavouriteButton recipeId={item.id} /></Pressable>} />}
   </SafeAreaView>;

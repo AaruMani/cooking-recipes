@@ -1,5 +1,8 @@
 
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useLanguage } from '../src/context/LanguageContext';
+import { localizedIngredientName, localizedRecipeName } from '../src/utils/localizedContent';
 import {
     Pressable,
     ScrollView,
@@ -34,6 +37,7 @@ type Recipe = {
 };
 
 export default function RecipeResultsScreen() {
+  const { t } = useTranslation(); const { language } = useLanguage();
   const router = useRouter();
 
   const [assumeStaples, setAssumeStaples] = useState(false);
@@ -86,7 +90,7 @@ export default function RecipeResultsScreen() {
 
         <View style={styles.selectedBox}>
           <Text style={styles.selectedTitle}>
-            Your selected ingredients
+            {t('recipes.selected')}
           </Text>
 
           <Text style={styles.selectedText}>
@@ -97,7 +101,7 @@ export default function RecipeResultsScreen() {
         <View style={styles.pantryOption}>
             <View style={{ flex: 1 }}>
                 <Text style={styles.pantryTitle}>
-                Assume Pantry Staples
+                {t('recipes.assume')}
                 </Text>
 
                 <Text style={styles.pantryDescription}>
@@ -119,7 +123,7 @@ export default function RecipeResultsScreen() {
         </View>
 
         <Text style={styles.resultTitle}>
-          {matchingRecipes.length} recipes found
+          {t('recipes.found', { count: matchingRecipes.length })}
         </Text>
 
         {matchingRecipes.map((recipe) => (
@@ -128,7 +132,7 @@ export default function RecipeResultsScreen() {
               <Text style={styles.recipeEmoji}>{recipe.emoji}</Text>
 
               <View style={styles.recipeInfo}>
-                <Text style={styles.recipeName}>{recipe.name}</Text>
+                <Text style={styles.recipeName}>{localizedRecipeName(recipe, language)}</Text>
 
                 <Text style={styles.tamilName}>
                   {recipe.tamilName}
@@ -193,10 +197,10 @@ export default function RecipeResultsScreen() {
           <View style={styles.emptyBox}>
             <Text style={styles.emptyEmoji}>🥺</Text>
             <Text style={styles.emptyTitle}>
-              No recipes found
+              {t('recipes.empty')}
             </Text>
             <Text style={styles.subtitle}>
-              Try selecting more ingredients.
+              {t('recipes.emptyHint')}
             </Text>
           </View>
         )}
