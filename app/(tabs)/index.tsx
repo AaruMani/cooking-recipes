@@ -17,11 +17,11 @@ import {
 import {
   categories,
   ingredients,
-} from '../src/data/ingredients';
+} from '../../src/data/ingredients';
 
 import {
   usePantry,
-} from '../src/context/PantryContext';
+} from '../../src/context/PantryContext';
 
 export default function HomeScreen() {
   const [search, setSearch] = useState('');
@@ -72,8 +72,8 @@ export default function HomeScreen() {
 };
 
   return (
-    <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor="#FFFDF7" />
+    <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
+      <StatusBar barStyle="dark-content" />
 
       <ScrollView
         showsVerticalScrollIndicator={false}
@@ -87,12 +87,12 @@ export default function HomeScreen() {
               Your ingredients. Your next meal.
             </Text>
           </View>
-          <Text style={styles.profileIcon}>👤</Text>
+          <Text style={styles.profileIcon}>ðŸ‘¤</Text>
         </View>
 
         <Pressable
             style={styles.masterButton}
-            onPress={() => router.push('/ingredients')}
+            onPress={() => router.navigate('/ingredients')}
             >
             <Text style={styles.masterButtonText}>
                 📚 View Ingredient Master
@@ -101,7 +101,7 @@ export default function HomeScreen() {
 
         <Pressable
           style={styles.pantryButton}
-          onPress={() => router.push('/pantry')}
+          onPress={() => router.navigate('/pantry')}
         >
           <Text style={styles.pantryButtonTitle}>
             🍳 My Kitchen
@@ -137,7 +137,7 @@ export default function HomeScreen() {
 
         {/* Search */}
         <View style={styles.searchBox}>
-          <Text style={styles.searchIcon}>🔍</Text>
+          <Text style={styles.searchIcon}>🍳</Text>
           <TextInput
             value={search}
             onChangeText={setSearch}
@@ -442,3 +442,6 @@ pantryButtonSubtitle: {
   marginTop: 4,
 },
 });
+
+
+

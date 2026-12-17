@@ -42,7 +42,7 @@ export default function RecipeDetailsScreen() {
     if (router.canGoBack()) {
       router.back();
     } else {
-      router.replace('/');
+      router.replace('/(tabs)/index');
     }
   };
 

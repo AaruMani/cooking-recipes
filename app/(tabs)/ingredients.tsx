@@ -2,25 +2,25 @@
 import { useMemo, useState } from 'react';
 
 import {
-    FlatList,
-    Pressable,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TextInput,
-    View,
+  FlatList,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
 } from 'react-native';
 
 import {
-    SafeAreaView,
+  SafeAreaView,
 } from 'react-native-safe-area-context';
 
-import { Stack } from 'expo-router';
+
 
 import {
-    categories,
-    ingredients,
-} from '../src/data/ingredients';
+  categories,
+  ingredients,
+} from '../../src/data/ingredients';
 
 export default function IngredientMasterScreen() {
   const [search, setSearch] = useState('');
@@ -49,16 +49,6 @@ export default function IngredientMasterScreen() {
       style={styles.container}
       edges={['bottom', 'left', 'right']}
     >
-      <Stack.Screen
-        options={{
-          title: 'Ingredient Master',
-          headerShown: true,
-          headerTintColor: '#E56B35',
-          headerStyle: {
-            backgroundColor: '#FFFDF7',
-          },
-        }}
-      />
 
       <Text style={styles.subtitle}>
         Explore all KitchenMate ingredients
@@ -271,3 +261,6 @@ const styles = StyleSheet.create({
     color: '#333',
   },
 });
+
+
+

@@ -14,18 +14,18 @@ import {
 
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { Stack, useRouter } from 'expo-router';
+import { useRouter } from 'expo-router';
 
-import { ingredients } from '../src/data/ingredients';
-import { recipes } from '../src/data/recipes';
+import { ingredients } from '../../src/data/ingredients';
+import { recipes } from '../../src/data/recipes';
 
 import {
     usePantry,
-} from '../src/context/PantryContext';
+} from '../../src/context/PantryContext';
 
 import {
     findMatchingRecipes,
-} from '../src/utils/recipeMatcher';
+} from '../../src/utils/recipeMatcher';
 
 export default function PantryScreen() {
   const router = useRouter();
@@ -120,12 +120,6 @@ export default function PantryScreen() {
       style={styles.container}
       edges={['bottom', 'left', 'right']}
     >
-      <Stack.Screen
-        options={{
-          title: 'My Kitchen',
-          headerShown: true,
-        }}
-      />
 
       <Text style={styles.subtitle}>
         Your personal kitchen inventory
@@ -181,7 +175,7 @@ export default function PantryScreen() {
       >
         <Text style={styles.orangeText}>
           {showCatalog
-            ? '← Back to My Kitchen'
+            ? 'â† Back to My Kitchen'
             : '+ Add ingredients'}
         </Text>
       </Pressable>
@@ -417,3 +411,6 @@ const styles = StyleSheet.create({
     fontSize: 13,
   },
 });
+
+
+
