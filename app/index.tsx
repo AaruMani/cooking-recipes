@@ -2,29 +2,37 @@
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import {
-    Pressable,
-    ScrollView,
-    StatusBar,
-    StyleSheet,
-    Text,
-    TextInput,
-    View,
+  Pressable,
+  ScrollView,
+  StatusBar,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
 } from 'react-native';
 import {
-    SafeAreaView,
+  SafeAreaView,
 } from 'react-native-safe-area-context';
 
 import {
-    categories,
-    ingredients,
+  categories,
+  ingredients,
 } from '../src/data/ingredients';
 
+import {
+  usePantry,
+} from '../src/context/PantryContext';
 
 export default function HomeScreen() {
   const [search, setSearch] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [selectedIngredients, setSelectedIngredients] = useState<string[]>([]);
   const router = useRouter();
+
+  const {
+  ingredientIds: pantryIds,
+  isLoading: pantryLoading,
+} = usePantry();
 
   const filteredIngredients = useMemo(() => {
     return ingredients.filter((item) => {
@@ -89,6 +97,32 @@ export default function HomeScreen() {
             <Text style={styles.masterButtonText}>
                 📚 View Ingredient Master
             </Text>
+        </Pressable>
+
+        <Pressable
+          style={styles.pantryButton}
+          onPress={() => router.push('/pantry')}
+        >
+          <Text style={styles.pantryButtonTitle}>
+            🍳 My Kitchen
+          </Text>
+
+          <Text style={styles.pantryButtonSubtitle}>
+            {pantryLoading
+              ? 'Loading inventory...'
+              : `${pantryIds.length} ingredients available`}
+          </Text>
+        </Pressable>
+
+        <Pressable
+          disabled={pantryLoading || pantryIds.length === 0}
+          onPress={() =>
+            setSelectedIngredients([...pantryIds])
+          }
+        >
+          <Text style={styles.pantryButtonTitle}>
+            Use My Kitchen Ingredients
+          </Text>
         </Pressable>
 
         {/* Welcome */}
@@ -384,9 +418,27 @@ const styles = StyleSheet.create({
     marginVertical: 12,
     alignItems: 'center',
 },
-masterButtonText: {
+ masterButtonText: {
     color: '#E56B35',
     fontSize: 15,
     fontWeight: '600',
+ },
+ pantryButton: {
+  backgroundColor: '#FFF0E6',
+  borderRadius: 14,
+  borderWidth: 1,
+  borderColor: '#E56B35',
+  padding: 16,
+  marginVertical: 10,
+},
+pantryButtonTitle: {
+  fontSize: 18,
+  fontWeight: '600',
+  color: '#E56B35',
+},
+pantryButtonSubtitle: {
+  fontSize: 13,
+  color: '#777',
+  marginTop: 4,
 },
 });
